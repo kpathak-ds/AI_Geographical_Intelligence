@@ -20,7 +20,7 @@ export interface CopilotMessage {
   };
 }
 
-const BACKEND_URL = import.meta.env.VITE_WEATHER_API_BASE || 'http://localhost:8000';
+const BACKEND_URL = import.meta.env.VITE_WEATHER_API_BASE || '';
 
 function decodeWmoCode(code: number): string {
   switch (code) {

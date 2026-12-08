@@ -21,8 +21,15 @@ export interface MapillaryCoverageResponse {
   message?: string;
 }
 
+const API_ORIGIN = import.meta.env.VITE_WEATHER_API_BASE || '';
+
+function resolveAssetUrl(url?: string): string | undefined {
+  if (!url) return url;
+  return url.startsWith('/') ? `${API_ORIGIN}${url}` : url;
+}
+
 export class MapillaryService {
-  private static API_BASE = '/api/v1/mapillary';
+  private static API_BASE = `${API_ORIGIN}/api/v1/mapillary`;
 
   static async checkCoverage(
     latitude: number,
@@ -58,8 +65,8 @@ export class MapillaryService {
           longitude: Number(img.longitude),
           capturedAt: img.captured_at,
           sequenceId: img.sequence_id,
-          thumb1024Url: img.thumb_1024_url,
-          thumb2048Url: img.thumb_2048_url,
+          thumb1024Url: resolveAssetUrl(img.thumb_1024_url),
+          thumb2048Url: resolveAssetUrl(img.thumb_2048_url),
           creator: img.creator,
           compassAngle: img.compass_angle != null ? Number(img.compass_angle) : undefined,
         })),

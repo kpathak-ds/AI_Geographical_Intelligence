@@ -100,7 +100,8 @@ Zoomed satellite tracking of an active Category 4 Super Typhoon in the Bay of Be
 │   │   ├── main.py                    # FastAPI application & API routes
 │   │   └── test_chat_service.py       # Chat service smoke test
 │   ├── csv data/                      # Historical weather dataset
-│   ├── requirements.txt               # Core FastAPI dependencies
+│   ├── Dockerfile                     # Production backend build (Python 3.12 + Uvicorn)
+│   ├── requirements.txt               # Backend API & ML dependencies
 │   └── runtime.txt                    # Python runtime version (python-3.12.7)
 ├── csv data/                          # Location reference CSV data
 ├── docs/
@@ -178,11 +179,8 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate        # On Windows: .venv\Scripts\activate
 
-# Install core API dependencies
+# Install API & ML dependencies
 pip install -r requirements.txt
-
-# Install ML & numerical dependencies used by backend/app/ai/
-pip install numpy pandas joblib scikit-learn
 
 # Start the FastAPI server on port 8000
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
@@ -235,16 +233,22 @@ python app/ai/pipeline/1_data_ingestion.py
 python app/ai/pipeline/2_model_training.py
 ```
 
-### Docker (Frontend)
+### Docker Compose (Full Stack)
 
-A production `Dockerfile` and `nginx.conf` are provided for building and serving the frontend container:
+Run both the Nginx-served frontend (`port 80`, proxying `/api/` to the backend) and the FastAPI backend (`port 8000`) with a single command:
+
+```bash
+docker compose up --build -d
+```
+
+Optional environment variables (`NASA_FIRMS_API_KEY`, `GROQ_API_KEY`, `GROQ_MODEL`, `MAPILLARY_ACCESS_TOKEN`) can be exported in your shell or placed in a root `.env` file before running `docker compose up --build`.
+
+To build only the frontend container:
 
 ```bash
 docker build -t geolith-frontend .
 docker run -p 80:80 geolith-frontend
 ```
-
-> **Note:** `docker-compose.yml` defines both `frontend` (port `80`) and `backend` (port `8000`), referencing `./backend/Dockerfile`. You will need to add a `backend/Dockerfile` (e.g., Python 3.12 running `uvicorn app.main:app --host 0.0.0.0 --port 8000`) before running `docker compose up --build`.
 
 ---
 
