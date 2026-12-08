@@ -1,6 +1,16 @@
 # GeoLith Systems — AI Geographical & Weather Intelligence Platform
 
-GeoLith Systems is an enterprise GIS, weather intelligence, natural-hazard monitoring, and predictive spatial AI platform. It combines an interactive **MapLibre GL** web client (React + TypeScript + Vite) with a **FastAPI** backend serving live meteorological/hazard feeds, street-level imagery proxies, calibrated machine-learning storm risk inference, Earth intelligence analytics, and an AI Copilot.
+**Live Production App:** https://ai-geographical-intelligence.vercel.app
+
+---
+
+## About
+
+**AI Geographical Intelligence (GeoLith Systems)** is an enterprise GIS, real-time weather intelligence, natural-hazard monitoring, and predictive spatial AI web platform. It combines an interactive **MapLibre GL** frontend (React + TypeScript + Vite) with a **FastAPI** Python backend serving live meteorological and disaster feeds, calibrated machine-learning storm risk inference, 24-year NASA MERRA-2 climate anomaly analytics, street-level imagery proxies, and an AI Geospatial Copilot.
+
+- **Production URL:** https://ai-geographical-intelligence.vercel.app
+- **API Health Endpoint:** https://ai-geographical-intelligence.vercel.app/health
+- **Deployment:** Hosted on Vercel Services (Vite frontend + FastAPI Python 3.12 backend) with automatic CI/CD deployments on every push to `main`.
 
 ---
 
@@ -100,6 +110,8 @@ Zoomed satellite tracking of an active Category 4 Super Typhoon in the Bay of Be
 │   │   ├── main.py                    # FastAPI application & API routes
 │   │   └── test_chat_service.py       # Chat service smoke test
 │   ├── csv data/                      # Historical weather dataset
+│   ├── .dockerignore                  # Docker build exclusions for backend
+│   ├── .vercelignore                  # Vercel serverless bundle exclusions
 │   ├── Dockerfile                     # Production backend build (Python 3.12 + Uvicorn)
 │   ├── requirements.txt               # Backend API & ML dependencies
 │   └── runtime.txt                    # Python runtime version (python-3.12.7)
@@ -123,6 +135,7 @@ Zoomed satellite tracking of an active Category 4 Super Typhoon in the Bay of Be
 ├── docker-compose.yml                 # Multi-service compose definition
 ├── nginx.conf                         # Nginx SPA routing and /api proxy config
 ├── package.json                       # Frontend dependencies & scripts
+├── vercel.json                        # Vercel Services config (Vite frontend + FastAPI backend)
 └── vite.config.ts                     # Vite config (dev server port 3008, /api proxy)
 ```
 
@@ -232,6 +245,11 @@ pip install openmeteo-requests requests-cache retry-requests
 python app/ai/pipeline/1_data_ingestion.py
 python app/ai/pipeline/2_model_training.py
 ```
+
+### Production Deployment (Vercel)
+
+- **Live App:** https://ai-geographical-intelligence.vercel.app
+- **Config:** [vercel.json](vercel.json) composes the Vite frontend (`.`) and FastAPI backend (`backend/app/main.py`) under one domain, automatically redeploying on every push to `main`.
 
 ### Docker Compose (Full Stack)
 
