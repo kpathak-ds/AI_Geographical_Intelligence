@@ -29,6 +29,50 @@ GeoLith Systems is an enterprise GIS, weather intelligence, natural-hazard monit
 
 ---
 
+## Screenshots & Feature Showcase
+
+### 1. AI Command Center & Storm Simulation Lab
+Global spatial grid displaying regional precipitation cells, active cyclone markers, wind & pressure trend charts, storm probability, confidence scores, and the interactive forecast simulation timeline.
+
+![AI Command Center and Storm Simulation Lab](docs/screenshots/01-ai-command-center-storm-simulation.jpg)
+
+### 2. Wind Streamlines & City Telemetry
+Live animated wind streamline vectors across India paired with city-level temperature and wind speed telemetry markers on a dark Carto/MapLibre basemap.
+
+![Wind Streamlines and City Telemetry across India](docs/screenshots/02-wind-streamlines-india.jpg)
+
+### 3. Rainfall / Precipitation Overlay & Future Storm Prediction
+Live animated precipitation streaks with the `+3H` AI Storm Predictor inspector for Patna, displaying storm probability (`56%`), AI confidence (`88%`), threat classification, buffer radius, and explainable AI insights.
+
+![Rainfall Overlay and Future AI Storm Prediction](docs/screenshots/03-rainfall-precipitation-forecast.jpg)
+
+### 4. Temperature Map Overlay & Multi-Layer Scales
+Full-screen thermal/temperature overlay and atmospheric grid on a hybrid basemap with live legends for Cloud Cover, Temperature (`<10°C` to `>40°C`), Rain (`mm/hr`), and Humidity scales alongside the real-time telemetry status bar.
+
+![Temperature Map Overlay and Multi-Layer Scales](docs/screenshots/04-temperature-overlay-legend.jpg)
+
+### 5. Humidity Index, Cloud Cover & 3-Day Hourly Forecast
+Global Humidity Index and Cloud Cover overlays combined with the 3-day hourly forecast panel for New Delhi showing temperature, wind speed, rainfall, and barometric pressure.
+
+![Humidity Index, Cloud Cover, and Hourly Forecast for New Delhi](docs/screenshots/05-humidity-cloud-cover-forecast.jpg)
+
+### 6. Historical Weather Data — New Delhi (`PAST` Archive)
+Historical weather inspection for New Delhi powered by the Open-Meteo Archive and NASA/POWER MERRA-2 baseline records, showing past storm probability, barometric deviation, wind gusts, and recorded meteorological observations.
+
+![Historical Weather Data for New Delhi](docs/screenshots/06-new-delhi-historical-weather.jpg)
+
+### 7. Satellite Imagery Basemap & Live New Delhi AI Prediction
+High-resolution satellite imagery basemap with storm warnings, lightning strikes, district borders, and a live `PRESENT` AI prediction tooltip and risk breakdown for New Delhi.
+
+![Satellite Imagery Basemap and New Delhi Live AI Prediction](docs/screenshots/07-satellite-new-delhi-present.jpg)
+
+### 8. Extreme Cyclone Tracking & Explainable AI Insights
+Zoomed satellite tracking of an active Category 4 Super Typhoon in the Bay of Bengal showing the storm eye coordinates, projected northwest track, affected buffer radius, wind/rainfall metrics, and explainable AI diagnostics.
+
+![Extreme Cyclone Tracking in the Bay of Bengal](docs/screenshots/08-cyclone-tracking-bay-of-bengal.jpg)
+
+---
+
 ## Tech Stack
 
 - **Frontend**: React 19, TypeScript 6, Vite 8, Tailwind CSS 4, MapLibre GL, Recharts, Framer Motion, Lucide React, i18next, jsPDF
@@ -59,6 +103,8 @@ GeoLith Systems is an enterprise GIS, weather intelligence, natural-hazard monit
 │   ├── requirements.txt               # Core FastAPI dependencies
 │   └── runtime.txt                    # Python runtime version (python-3.12.7)
 ├── csv data/                          # Location reference CSV data
+├── docs/
+│   └── screenshots/                   # Project feature screenshots for README
 ├── public/                            # Static assets & public historical weather CSV
 ├── scratch/                           # Helper verification scripts
 ├── src/
