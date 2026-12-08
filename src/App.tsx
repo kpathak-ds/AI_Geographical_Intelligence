@@ -204,6 +204,17 @@ export default function App() {
   const [showWorkspaceDrawer, setShowWorkspaceDrawer] = useState(false);
   const [workspaceTab, setWorkspaceTab] = useState<string>('weather');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
   const [activeAlerts, setActiveAlerts] = useState<SevereAlert[]>([]);
   const [alertDataStatus, setAlertDataStatus] = useState<'LIVE' | 'UNAVAILABLE'>('LIVE');
@@ -418,6 +429,7 @@ export default function App() {
 
   const handleSelectNavTab = (tab: PrimaryNavTab) => {
     setActiveNavTab(tab);
+    setMobileSidebarOpen(false);
     if (tab === 'earth') {
       if (window.location.pathname !== '/earth-services') {
         window.history.pushState({}, '', '/earth-services');
@@ -470,9 +482,10 @@ export default function App() {
               <Sidebar
                 activeTab={activeNavTab}
                 onSelectTab={handleSelectNavTab}
-                collapsed={sidebarCollapsed}
+                collapsed={isMobileViewport ? false : sidebarCollapsed}
                 onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
                 alertCount={activeAlerts.length}
+                onCloseMobile={() => setMobileSidebarOpen(false)}
               />
             }
             header={
@@ -482,6 +495,15 @@ export default function App() {
                 onOpenSettings={() => handleOpenModal('settings')}
                 onOpenAlerts={() => handleOpenModal('alerts')}
                 alertCount={activeAlerts.length}
+                mobileSidebarOpen={mobileSidebarOpen || showWorkspaceDrawer}
+                onToggleMobileSidebar={() => {
+                  if (showWorkspaceDrawer) {
+                    setShowWorkspaceDrawer(false);
+                    setMobileSidebarOpen(false);
+                  } else {
+                    setMobileSidebarOpen((prev) => !prev);
+                  }
+                }}
               />
             }
             workspacePanel={
@@ -645,6 +667,12 @@ export default function App() {
             sidebarCollapsed={sidebarCollapsed}
             workspaceOpen={showWorkspaceDrawer}
             inspectorOpen={!!selectedLocationId && !showWorkspaceDrawer && !activeModal && activeNavTab !== 'earth'}
+            mobileSidebarOpen={mobileSidebarOpen}
+            onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
+            onCloseMobilePanels={() => {
+              setMobileSidebarOpen(false);
+              setShowWorkspaceDrawer(false);
+            }}
           />
 
           {/* Modals - Single Active Modal Enforcement */}

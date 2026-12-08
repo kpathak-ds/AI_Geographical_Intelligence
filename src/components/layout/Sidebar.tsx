@@ -10,7 +10,8 @@ import {
   Columns,
   Bell,
   Bot,
-  Globe2
+  Globe2,
+  X
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -34,6 +35,7 @@ interface SidebarProps {
   collapsed: boolean;
   onToggleCollapse: () => void;
   alertCount?: number;
+  onCloseMobile?: () => void;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -42,6 +44,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   collapsed,
   onToggleCollapse,
   alertCount = 0,
+  onCloseMobile,
 }) => {
   const sidebarItems = [
     { id: 'dashboard' as const, label: 'Dashboard', icon: LayoutDashboard, color: 'text-indigo-400' },
@@ -59,12 +62,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
     <motion.aside
       animate={{ width: collapsed ? 80 : 260 }}
       transition={{ duration: 0.22, ease: 'easeInOut' }}
-      className="relative flex flex-col h-full bg-slate-950/20 backdrop-blur-md border-r border-slate-800/30 shadow-2xl z-[90] pointer-events-auto select-none shrink-0"
+      className="relative flex flex-col h-full bg-slate-950/90 md:bg-slate-950/20 backdrop-blur-xl md:backdrop-blur-md border-r border-slate-800/60 md:border-slate-800/30 shadow-2xl z-[90] pointer-events-auto select-none shrink-0"
     >
-      {/* Collapse Toggle */}
+      {/* Mobile Header inside drawer */}
+      {onCloseMobile && (
+        <div className="md:hidden flex items-center justify-between px-3 py-2.5 border-b border-slate-800/60">
+          <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-400">
+            Features & Tools
+          </span>
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+            aria-label="Close feature sidebar"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Desktop Collapse Toggle */}
       <button
         onClick={onToggleCollapse}
-        className="absolute -right-3 top-6 w-6 h-6 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center shadow-lg transition-transform hover:scale-110 z-50"
+        className="hidden md:flex absolute -right-3 top-6 w-6 h-6 rounded-full bg-slate-900 border border-slate-700 text-slate-300 hover:text-white items-center justify-center shadow-lg transition-transform hover:scale-110 z-50"
         title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
       >
         {collapsed ? <ChevronRight className="w-3.5 h-3.5" /> : <ChevronLeft className="w-3.5 h-3.5" />}
